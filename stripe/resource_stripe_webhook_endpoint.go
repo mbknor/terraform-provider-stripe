@@ -37,6 +37,10 @@ func resourceStripeWebhookEndpoint() *schema.Resource {
 				Type:     schema.TypeString,
 				Computed: true,
 			},
+			"api_version": &schema.Schema{
+				Type:     schema.TypeString,
+				Optional: true,
+			},
 		},
 	}
 }
@@ -48,6 +52,10 @@ func resourceStripeWebhookEndpointCreate(d *schema.ResourceData, m interface{}) 
 	params := &stripe.WebhookEndpointParams{
 		URL:           stripe.String(url),
 		EnabledEvents: expandStringList(d, "enabled_events"),
+	}
+
+	if apiVersion, ok := d.GetOk("api_version"); ok {
+		params.APIVersion = stripe.String(apiVersion.(string))
 	}
 
 	if connect, ok := d.GetOk("connect"); ok {
@@ -75,6 +83,7 @@ func resourceStripeWebhookEndpointRead(d *schema.ResourceData, m interface{}) er
 
 	d.Set("url", webhookEndpoint.URL)
 	d.Set("enabled_events", webhookEndpoint.EnabledEvents)
+	d.Set("api_version", webhookEndpoint.APIVersion)
 	d.Set("connect", webhookEndpoint.Application != "")
 
 	return nil
@@ -90,6 +99,10 @@ func resourceStripeWebhookEndpointUpdate(d *schema.ResourceData, m interface{}) 
 
 	if d.HasChange("enabled_events") {
 		params.EnabledEvents = expandStringList(d, "enabled_events")
+	}
+
+	if d.HasChange("api_version") {
+		params.APIVersion = stripe.String(d.Get("api_version").(string))
 	}
 
 	if d.HasChange("connect") {
