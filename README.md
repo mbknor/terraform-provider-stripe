@@ -18,10 +18,10 @@ So when terraform deletes it, it is actually archived
 # How to build and deploy
 
 * commit everything
-* tag with version like this: `git tag v1.0.1`
-* update version in the format `1.0.1` in `./build.sh`
+* tag with version like this: `git tag v1.0.2`
+* update version in the format `1.0.2` in `./build.sh`
 * run `./build.sh`
-* create new release with the name `v1.0.1` in github.
+* create new release with the name `v1.0.2` in github.
 * upload all files in `dist` to this release
 ...
 ...
